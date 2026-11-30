@@ -89,5 +89,6 @@ if [ "$populated" = "0" ]; then
     mkdir -p "${stamp%/*}" && printf '%s\n' "$keyrings" >"$stamp"
 fi
 
-# Remove the pacman database lock file to unlock pacman
-rm /var/lib/pacman/db.lck
+# Remove the pacman database lock file to unlock pacman. Another program may
+# have removed it during the rebuild; the unit does not fail for that.
+rm -f /var/lib/pacman/db.lck
